@@ -87,4 +87,4 @@ mosquitto_pub -h localhost -t sensores/esp32 -m '{"temperatura": 24.5, "umidade"
 mosquitto_pub -h localhost -t sensores/esp32 -m '{"temperatura": 35.2, "umidade": 30.0, "pressao": 1009.5}'
 ```
 
-    Resultado: Observe que o Dashboard no seu navegador atualiza os valores instantaneamente sem precisar recarregar a página (F5), graças à atualização do estado em memória.
+Resultado: Observe que o Dashboard no seu navegador atualiza os valores instantaneamente sem precisar recarregar a página (F5), graças à atualização do estado em memória.
