@@ -15,11 +15,13 @@ Abra o terminal e execute:
 ```bash
 # Ferramentas de sistema e Broker MQTT
 sudo apt update && sudo apt install build-essential mosquitto mosquitto-clients -y
-
+```
 # Instalação do Rust (Oficial)
+```bash
 curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh
 source "$HOME/.cargo/env"
 ```
+
 # ▶️ Executando o Projeto
 
     Clone o Repositório:
