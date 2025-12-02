@@ -11,12 +11,14 @@ Este guia cobre a instalação em ambiente Linux (Ubuntu/Debian), conforme espec
 ### Passo 1: Instalação das Dependências
 
 Abra o terminal e execute:
+# Ferramentas de sistema e Broker MQTT
 
 ```bash
-# Ferramentas de sistema e Broker MQTT
 sudo apt update && sudo apt install build-essential mosquitto mosquitto-clients -y
 ```
+
 # Instalação do Rust (Oficial)
+
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh
 source "$HOME/.cargo/env"
@@ -26,13 +28,11 @@ source "$HOME/.cargo/env"
 
     Clone o Repositório:
     ```bash
-
 git clone [https://github.com/JonasdeSouza/rusty-weather.git](https://github.com/JonasdeSouza/rusty-weather.git)
 cd rusty-weather
 ```
 Inicie a Aplicação:
 ```bash
-
     cargo run
 ```
     Aguarde a compilação. Você verá a mensagem: Dashboard v2 rodando em http://localhost:3000
