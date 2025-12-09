@@ -22,3 +22,4 @@ Um backend híbrido que atua simultaneamente como:
 * [[Arquitetura e Design]] - Entenda como o sistema funciona por dentro.
 * [[Manual de Instalação e Uso]] - Como rodar o projeto na sua máquina.
 * [[Guia de Desenvolvimento]] - Documentação técnica para contribuidores.
+* [[Conexão do Hardware (ESP32)]] - Como conectar usando o Protocolo MQTT na plaquinha.
