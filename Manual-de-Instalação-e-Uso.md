@@ -1,90 +1,107 @@
-# 📖 Manual de Instalação e Uso
+# 📖 Manual de Instalação, Uso e Deploy
 
-Bem-vindo ao guia de operação do **Rusty Weather**. Este documento contém todas as etapas necessárias para configurar o ambiente, compilar o projeto e executar a simulação de sensores no Linux (Ubuntu/Debian).
+Bem-vindo ao guia de operação do **Rusty Weather**. Este documento cobre desde a execução local até o deploy na nuvem e a simulação de sensores em diferentes sistemas operacionais.
 
 ---
 
 ## ⚙️ 1. Pré-requisitos do Sistema
 
-Antes de iniciar, certifique-se de que seu sistema possui as dependências básicas instaladas.
+O projeto funciona tanto em Linux quanto Windows, mas requer ferramentas específicas.
 
-### 1.1 Ferramentas de Build e Broker MQTT
-
-O projeto necessita do `build-essential` para linkagem e do `mosquitto` para gerenciar as mensagens IoT.
-
+### 1.1 Linux (Ubuntu/Debian)
+Instale as ferramentas de build e o cliente MQTT:
 ```bash
 sudo apt update
-sudo apt install build-essential mosquitto mosquitto-clients -y
+sudo apt install build-essential mosquitto-clients -y
 ```
-### 1.2 Linguagem Rust
+### 1.2 Windows
+Rust: Baixe e instale o rustup-init.exe em [rust-lang.org](https://www.rust-lang.org/tools/install).
 
-Instale a toolchain oficial do Rust (Rustup):
+Mosquitto: Baixe o instalador em [mosquitto.org](https://mosquitto.org/download/) para ter acesso aos comandos de terminal.
+
+Visual Studio Build Tools: Necessário para compilar C++ no Rust.
+
+### 1.3 Linguagem Rust (Geral)
+Instale a toolchain oficial:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs) | sh
 source "$HOME/.cargo/env"
-```
 
 Para verificar a instalação, rode rustc --version.
+```
 
-## 🚀 2. Instalação e Execução
-
+## 🚀 2. Instalação e Execução Local
 ### 2.1 Clonar o Repositório
-
 Baixe o código fonte para sua máquina local:
 
 ```bash
 git clone [https://github.com/JonasdeSouza/rusty-weather.git](https://github.com/JonasdeSouza/rusty-weather.git)
 cd rusty-weather
 ```
-
 ### 2.2 Compilar e Rodar
-
-Execute o comando abaixo para baixar as crates (bibliotecas), compilar o binário e iniciar o servidor:
+O projeto está configurado para conectar automaticamente ao broker público (test.mosquitto.org).
 
 ```bash
 cargo run
 ```
+Nota: A primeira execução pode demorar alguns minutos para compilar as dependências.
 
-A primeira execução pode demorar alguns minutos para compilar as dependências.
+Saída esperada:
 
-Saída esperada no terminal:
-```Plaintext
-
-   Compiling dashboard_iot v0.1.0 (...)
-    Finished dev [unoptimized + debuginfo] target(s) in 2.34s
-     Running `target/debug/dashboard_iot`
-Servidor Web rodando em http://localhost:3000
+```plaintext
+Compiling dashboard_iot v0.1.0 (...)
+Servidor Web rodando na nuvem (Porta 3000)
 ```
+Agora acesse: [http://localhost:3000]
 
-## 🖥️ 3. Visualizando o Dashboard
+## ☁️ 3. Deploy na Nuvem (Render.com)
+Para colocar o projeto online 24/7:
 
-    Mantenha o terminal rodando o cargo run.
+Crie um Web Service no Render conectado ao seu repositório.
 
-    Abra seu navegador preferido (Firefox, Chrome, Brave).
+Use as seguintes configurações de Build:
 
-    Acesse o endereço: http://localhost:3000.
+Runtime: Rust
 
-Você verá os cartões de Temperatura, Umidade e Pressão aguardando dados (valores iniciais zerados).
+Root Directory: dashboard (⚠️ Importante: o código não está na raiz)
+
+Build Command: cargo build --release
+
+Start Command: ./target/release/dashboard_iot
+
+Adicione a Variável de Ambiente:
+
+PORT = 3000
 
 ## 🧪 4. Simulando Sensores (Testes)
+Para ver o dashboard atualizar (seja local ou no Render), você deve enviar dados para o Broker Público no tópico exclusivo do projeto.
 
-Como este projeto utiliza uma arquitetura desacoplada via MQTT, você pode simular um dispositivo ESP32 enviando dados pelo terminal.
+Parâmetros Obrigatórios:
 
-    Abra um novo terminal (mantenha o servidor rodando no primeiro).
+Broker: test.mosquitto.org
 
-    Envie um payload JSON de teste usando o mosquitto_pub:
+Tópico: sensores/rusty_weather/unb_211068459
 
-### Cenário 1: Dia Ameno
-
-```bash
-mosquitto_pub -h localhost -t sensores/esp32 -m '{"temperatura": 24.5, "umidade": 55.0, "pressao": 1013.0}'
-```
-
-### Cenário 2: Alerta de Calor
+Opção A: Linux / MacOS (Terminal)
+O Bash lida bem com JSON simples.
 
 ```bash
-mosquitto_pub -h localhost -t sensores/esp32 -m '{"temperatura": 35.2, "umidade": 30.0, "pressao": 1009.5}'
+mosquitto_pub -h test.mosquitto.org -t sensores/rusty_weather/unb_211068459 -m '{"temperatura": 24.5, "umidade": 55.0, "pressao": 1013.0}'
 ```
+Opção B: Windows (PowerShell) ⚠️
+O PowerShell quebra o formato JSON se não usar a sintaxe especial --%. Execute na pasta de instalação do Mosquitto:
 
-Resultado: Observe que o Dashboard no seu navegador atualiza os valores instantaneamente sem precisar recarregar a página (F5), graças à atualização do estado em memória.
+```powershell
+./mosquitto_pub.exe --% -h test.mosquitto.org -t sensores/rusty_weather/unb_211068459 -m "{\"temperatura\": 24.5, \"umidade\": 55.0, \"pressao\": 1013.0}"
+```
+Alternativa: Use o Prompt de Comando (CMD) se o PowerShell falhar.
+
+Opção C: Interface Gráfica (Recomendada)
+Utilize o [MQTT Explorer](http://mqtt-explorer.com/):
+
+Conecte em test.mosquitto.org.
+
+Publique no tópico acima.
+
+Payload (JSON): {"temperatura": 25.0, "umidade": 60.0, "pressao": 1013.0}.
