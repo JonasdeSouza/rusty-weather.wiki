@@ -16,3 +16,4 @@ O sistema espera um JSON com chaves exatas (case-sensitive).
   "temperatura": 24.5,
   "pressao": 1015.2
 }
+** Era pra ter umidade mas queimamos o sensor. **
