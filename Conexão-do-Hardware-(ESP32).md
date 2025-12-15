@@ -1,4 +1,4 @@
-## 🔌 Conectando o Hardware (ESP32)
+## Conectando o Hardware (ESP32)
 
 Se você for gravar o firmware em um microcontrolador, utilize estritamente estes parâmetros para garantir que o backend receba os dados.
 
