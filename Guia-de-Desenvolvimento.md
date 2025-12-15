@@ -2,7 +2,7 @@
 
 Documentação voltada para desenvolvedores que desejam estender o projeto.
 
-## 📂 Estrutura de Arquivos
+## Estrutura de Arquivos
 
 ```text
 rusty-weather/
