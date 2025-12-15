@@ -1,17 +1,17 @@
-# 🦀 Rusty Weather Station
+# Rusty Weather Station
 
 Bem-vindo à Wiki oficial do **Rusty Weather**, um sistema de monitoramento IoT de alta performance desenvolvido em **Rust**.
 
-## 🎯 O Problema
+##  O Problema
 Sistemas de monitoramento IoT tradicionais em linguagens interpretadas sofrem com latência e alto consumo de memória. O **Rusty Weather** propõe resolver isso utilizando a segurança de memória e a concorrência "sem custo" (zero-cost abstractions) do Rust.
 
-## 💡 A Solução
+## A Solução
 Um backend híbrido que atua simultaneamente como:
 1.  **Consumidor MQTT:** Processa leituras de sensores (Temperatura, Umidade, Pressão) em tempo real.
 2.  **Servidor Web:** Exibe um Dashboard atualizado via HTTP.
 3.  **Gerenciador de Estado:** Utiliza primitivas de sincronização (`Arc<Mutex>`) para garantir consistência de dados entre threads.
 
-## 🚀 Funcionalidades Principais
+##  Funcionalidades Principais
 * **Monitoramento em Tempo Real:** Atualização instantânea via protocolo MQTT.
 * **Concorrência Segura:** Uso de `Tokio` para tarefas assíncronas.
 * **Dashboard Visual:** Interface web limpa e responsiva.
