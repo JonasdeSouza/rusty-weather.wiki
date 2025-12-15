@@ -2,7 +2,7 @@
 
 O projeto segue uma arquitetura orientada a eventos, desacoplando a ingestão de dados (MQTT) da visualização (HTTP).
 
-## 🧩 Diagrama de Componentes (C4 Nível 2)
+##  Diagrama de Componentes (C4 Nível 2)
 
 ```mermaid
 graph TD
@@ -25,7 +25,7 @@ graph TD
     User -->|HTTP GET /| WebServer
     WebServer -->|Leitura Segura| SharedState
 ```
-# 🧠 Decisões Técnicas
+#  Decisões Técnicas
 
 ## 1. Gerenciamento de Memória (Arc<Mutex>)
 
