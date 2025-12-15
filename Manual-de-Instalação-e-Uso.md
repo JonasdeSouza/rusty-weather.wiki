@@ -1,10 +1,10 @@
-# 📖 Manual de Instalação, Uso e Deploy
+# Manual de Instalação, Uso e Deploy
 
 Bem-vindo ao guia de operação do **Rusty Weather**. Este documento cobre desde a execução local até o deploy na nuvem e a simulação de sensores em diferentes sistemas operacionais.
 
 ---
 
-## ⚙️ 1. Pré-requisitos do Sistema
+## 1. Pré-requisitos do Sistema
 
 O projeto funciona tanto em Linux quanto Windows, mas requer ferramentas específicas.
 
@@ -31,7 +31,7 @@ source "$HOME/.cargo/env"
 Para verificar a instalação, rode rustc --version.
 ```
 
-## 🚀 2. Instalação e Execução Local
+## 2. Instalação e Execução Local
 ### 2.1 Clonar o Repositório
 Baixe o código fonte para sua máquina local:
 
@@ -55,7 +55,7 @@ Servidor Web rodando na nuvem (Porta 3000)
 ```
 Agora acesse: [http://localhost:3000]
 
-## ☁️ 3. Deploy na Nuvem (Render.com)
+## 3. Deploy na Nuvem (Render.com)
 Para colocar o projeto online 24/7:
 
 Crie um Web Service no Render conectado ao seu repositório.
@@ -64,7 +64,7 @@ Use as seguintes configurações de Build:
 
 Runtime: Rust
 
-Root Directory: dashboard (⚠️ Importante: o código não está na raiz)
+Root Directory: dashboard
 
 Build Command: cargo build --release
 
@@ -74,7 +74,7 @@ Adicione a Variável de Ambiente:
 
 PORT = 3000
 
-## 🧪 4. Simulando Sensores (Testes)
+## 4. Simulando Sensores (Testes)
 Para ver o dashboard atualizar (seja local ou no Render), você deve enviar dados para o Broker Público no tópico exclusivo do projeto.
 
 Parâmetros Obrigatórios:
@@ -89,7 +89,7 @@ O Bash lida bem com JSON simples.
 ```bash
 mosquitto_pub -h test.mosquitto.org -t sensores/rusty_weather/unb_211068459 -m '{"temperatura": 24.5, "umidade": 55.0, "pressao": 1013.0}'
 ```
-Opção B: Windows (PowerShell) ⚠️
+Opção B: Windows (PowerShell) 
 O PowerShell quebra o formato JSON se não usar a sintaxe especial --%. Execute na pasta de instalação do Mosquitto:
 
 ```powershell
