@@ -14,6 +14,5 @@ O sistema espera um JSON com chaves exatas (case-sensitive).
 ```json
 {
   "temperatura": 24.5,
-  "umidade": 55.0,
   "pressao": 1015.2
 }
