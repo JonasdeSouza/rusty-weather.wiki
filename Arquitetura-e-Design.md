@@ -2,7 +2,7 @@
 
 O projeto segue uma arquitetura orientada a eventos, desacoplando a ingestão de dados (MQTT) da visualização (HTTP).
 
-##  Diagrama de Componentes (C4 Nível 2)
+##  Diagrama de Componentes 
 
 ```mermaid
 graph TD
